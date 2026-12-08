@@ -22,7 +22,7 @@ export function PantryTable({ rows }: { rows: StockRow[] }) {
       <Section title="Pantry" aside={`${rows.filter((r) => r.status === "Low").length} low, ${rows.filter((r) => r.status === "Out").length} out`} />
       <div className="btns" style={{ marginBottom: ".6rem" }}>
         <input className="input" type="search" aria-label="Find an item" placeholder="Find an item" value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 260 }} />
-        <label className="check"><input type="checkbox" checked={onlyLow} onChange={(e) => setOnlyLow(e.target.checked)} /> Only what&apos;s low or out</label>
+        <label className="check switch"><input type="checkbox" checked={onlyLow} onChange={(e) => setOnlyLow(e.target.checked)} /> Only what&apos;s low or out</label>
       </div>
       {!view.length ? <Empty>{onlyLow ? "Nothing is low. Good stocking!" : "Nothing matches."}</Empty> : (
         <div className="table-wrap"><table className="table">

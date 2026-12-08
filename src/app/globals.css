@@ -1,21 +1,30 @@
 @import "tailwindcss";
 
-/* Cashew's design tokens. Pages use Tailwind utilities (bg-surface, text-muted, shadow-soft…); the few building
+/* The design tokens. Pages use Tailwind utilities (bg-surface, text-muted, shadow-soft…); the few building
  * blocks repeated on every form (buttons, inputs, chips, cards) are named classes below, built from the same tokens. */
+/* iOS-style colours (system greys, greens and reds). Light is the default; dark comes from the phone's setting
+ * ("Automatic") or from the switch in the app, which sets data-theme on <html>. */
 :root {
-  --bg: #f6f7f9; --surface: #ffffff; --subtle: #f1f4f6; --line: #e4e8ec; --ink: #0f172a; --muted: #64748b;
-  --brand: #0f9f8a; --brand-ink: #0b7d6d; --brand-soft: #e3f5f1; --on-brand: #ffffff;
-  --in: #15803d; --in-soft: #e5f6ea; --out: #dc2626; --out-soft: #fdecec; --warn: #b45309; --warn-soft: #fdf3e2;
-  --hero: #0d3b37; --hero-over: #5b1a26;
+  --bg: #f2f2f7; --surface: #ffffff; --subtle: #ececf1; --line: #dedee3; --ink: #1c1c1e; --muted: #6e6e73;
+  --brand: #0f9f8a; --brand-ink: #0b7d6d; --brand-soft: #e1f4f0; --on-brand: #ffffff;
+  --in: #248a3d; --in-soft: #e4f6e8; --out: #d70015; --out-soft: #ffe7e5; --warn: #c93400; --warn-soft: #fff0e0;
+  --hero: #0d3b37; --hero-over: #5b1a26; --seg-on: #ffffff; --switch-off: #e9e9eb;
   color-scheme: light;
 }
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #1c1c1e; --subtle: #2c2c2e; --line: #38383a; --ink: #ffffff; --muted: #98989f;
+  --brand: #2cc4ad; --brand-ink: #5ed6c3; --brand-soft: #0f2e2a; --on-brand: #00201c;
+  --in: #30d158; --in-soft: #0f2a17; --out: #ff453a; --out-soft: #3a1513; --warn: #ff9f0a; --warn-soft: #35240a;
+  --hero: #0f3632; --hero-over: #4a1520; --seg-on: #636366; --switch-off: #39393d;
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1114; --surface: #121a1e; --subtle: #192328; --line: #233036; --ink: #e6edf0; --muted: #94a3ad;
-    --brand: #2cc4ad; --brand-ink: #5ed6c3; --brand-soft: #10302c; --on-brand: #04201c;
-    --in: #4ade80; --in-soft: #11291b; --out: #f87171; --out-soft: #351717; --warn: #fbbf24; --warn-soft: #33270f;
-    --hero: #0f3632; --hero-over: #4a1520;
-    color-scheme: dark;
+  :root:not([data-theme="light"]) {
+  --bg: #000000; --surface: #1c1c1e; --subtle: #2c2c2e; --line: #38383a; --ink: #ffffff; --muted: #98989f;
+  --brand: #2cc4ad; --brand-ink: #5ed6c3; --brand-soft: #0f2e2a; --on-brand: #00201c;
+  --in: #30d158; --in-soft: #0f2a17; --out: #ff453a; --out-soft: #3a1513; --warn: #ff9f0a; --warn-soft: #35240a;
+  --hero: #0f3632; --hero-over: #4a1520; --seg-on: #636366; --switch-off: #39393d;
+  color-scheme: dark;
   }
 }
 
@@ -38,15 +47,16 @@
   --color-warn-soft: var(--warn-soft);
   --color-hero: var(--hero);
   --color-hero-over: var(--hero-over);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / .04), 0 4px 16px -4px rgb(15 23 42 / .08);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / .03);
   --shadow-lift: 0 12px 32px -8px rgb(15 23 42 / .22);
   --breakpoint-md: 761px;
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { @apply bg-bg text-ink font-sans text-[15px] leading-normal antialiased; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-ink font-sans text-[15px] leading-normal antialiased; -webkit-tap-highlight-color: transparent; letter-spacing: -0.01em; }
+  html { transition: background-color .2s; }
   a { @apply text-brand-ink; }
   button, input, select, textarea { font: inherit; color: inherit; }
   h1, h2, h3 { @apply tracking-tight; }
@@ -64,16 +74,16 @@
 
   /* ---- page structure ---- */
   .page-head { @apply mb-5; }
-  .page-title { @apply m-0 text-2xl font-bold tracking-tight md:text-[1.75rem]; }
+  .page-title { @apply m-0 text-[2rem] leading-tight font-bold tracking-[-0.02em]; } /* the iOS large title */
   .page-sub { @apply mt-1 text-sm text-muted; }
   .section { @apply mb-3 flex items-baseline justify-between gap-3; }
-  .section-title { @apply m-0 text-base font-semibold; }
+  .section-title { @apply m-0 text-[17px] font-semibold; }
   .section-aside { @apply text-xs font-medium text-muted; }
   .caption { @apply mt-2 text-[13px] text-muted; }
   .stack { @apply grid min-w-0 content-start gap-4; }
   .grid2, .grid32 { @apply grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]; }
 
-  .card { @apply min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-soft md:p-5; }
+  .card { @apply min-w-0 rounded-2xl bg-surface p-4 shadow-soft md:p-5; } /* an inset grouped section */
   details.card > summary { @apply -my-0.5 flex cursor-pointer list-none items-center gap-2 font-semibold; }
   details.card > summary::-webkit-details-marker { display: none; }
   details.card > summary::after { content: "›"; @apply ml-auto text-xl leading-none text-muted transition-transform; }
@@ -143,14 +153,21 @@
   .row2 { @apply grid gap-3 min-[421px]:grid-cols-2; }
   .field { @apply grid min-w-0 gap-1.5; }
   .field > span, .label { @apply text-[13px] font-semibold; }
-  .input { @apply min-h-11 w-full rounded-xl border border-line bg-surface px-3 py-2 outline-none transition-shadow focus:border-brand focus:ring-4 focus:ring-brand-soft; }
+  .input { @apply min-h-11 w-full rounded-[10px] border border-transparent bg-subtle px-3 py-2 outline-none transition-shadow focus:border-brand focus:ring-4 focus:ring-brand-soft; }
   .input.big { @apply min-h-13 text-2xl font-bold; font-variant-numeric: tabular-nums; }
   textarea.input { @apply min-h-24 resize-y; }
   .check { @apply flex cursor-pointer items-center gap-2 text-sm; }
   .check input { @apply size-[18px] accent-brand; }
+  /* an iOS on/off switch, for settings-like choices (lists you tick off keep their checkboxes) */
+  .check.switch { @apply justify-between gap-3; }
+  .check.switch input { @apply relative order-last h-[31px] w-[51px] flex-none cursor-pointer appearance-none rounded-full transition-colors; background: var(--switch-off); }
+  .check.switch input::after { content: ""; @apply absolute top-[2px] left-[2px] size-[27px] rounded-full bg-white shadow-[0_3px_8px_rgb(0_0_0/.15),0_3px_1px_rgb(0_0_0/.06)] transition-transform; }
+  .check.switch input:checked { background: #34c759; }
+  .check.switch input:checked::after { transform: translateX(20px); }
+  .check.switch input:disabled { @apply cursor-not-allowed opacity-40; }
 
-  .btn { @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink no-underline transition-colors hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn:not(:disabled):active { transform: translateY(1px); }
+  .btn { @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent bg-subtle px-4 py-2 text-[15px] font-semibold text-brand-ink no-underline transition-opacity hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn:not(:disabled):active { opacity: .6; } /* iOS dims a tapped button instead of moving it */
   .btn.primary { @apply border-brand bg-brand text-on-brand shadow-sm hover:brightness-105; }
   .btn.danger { @apply text-out; }
   .btn.ghost { @apply border-transparent bg-transparent px-2 text-brand-ink shadow-none; }
@@ -160,17 +177,18 @@
   .btn svg { @apply size-[18px]; }
   .btns { @apply flex flex-wrap items-center gap-2; }
 
-  .seg { @apply grid auto-cols-fr grid-flow-col rounded-xl bg-subtle p-[3px]; }
-  .seg button, .seg a { @apply grid cursor-pointer place-items-center rounded-[10px] border-0 bg-transparent px-2 py-2 text-sm font-semibold text-muted no-underline; }
-  .seg button[aria-pressed="true"], .seg a[aria-pressed="true"] { @apply bg-surface text-ink shadow-soft; }
+  .seg { @apply grid auto-cols-fr grid-flow-col rounded-[9px] bg-subtle p-[2px]; }
+  .seg button, .seg a { @apply grid cursor-pointer place-items-center rounded-[7px] border-0 bg-transparent px-2 py-1.5 text-[13px] font-medium text-ink no-underline transition-colors; }
+  .seg button[aria-pressed="true"], .seg a[aria-pressed="true"] { @apply font-semibold shadow-[0_3px_8px_rgb(0_0_0/.12),0_3px_1px_rgb(0_0_0/.04)]; background: var(--seg-on); }
   .chips { @apply flex flex-wrap gap-1.5; }
-  .chip { @apply min-h-9 cursor-pointer rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium; }
+  .chip { @apply min-h-9 cursor-pointer rounded-full border border-transparent bg-subtle px-3 py-1 text-[13px] font-medium; }
   .chip[aria-pressed="true"] { @apply border-brand bg-brand-soft text-brand-ink; }
 
   /* ---- dialog (a bottom sheet on phones) ---- */
   dialog.sheet { @apply m-auto w-full max-w-[min(520px,100vw)] border-0 bg-transparent p-0 text-ink max-md:mb-0 max-md:max-w-full; }
-  dialog.sheet::backdrop { background: rgb(8 16 20 / .45); }
-  .sheet-body { @apply max-h-[92vh] overflow-y-auto rounded-3xl bg-surface p-5 shadow-lift max-md:rounded-b-none max-md:pb-[calc(1.25rem+env(safe-area-inset-bottom))]; }
+  dialog.sheet::backdrop { background: rgb(0 0 0 / .4); }
+  .sheet-body { @apply max-h-[92vh] overflow-y-auto rounded-3xl bg-surface p-5 shadow-lift max-md:rounded-b-none max-md:rounded-t-[14px] max-md:pt-2 max-md:pb-[calc(1.25rem+env(safe-area-inset-bottom))]; }
+  .sheet-body::before { content: ""; @apply mx-auto mb-3 block h-[5px] w-9 rounded-full bg-line md:hidden; } /* the grabber */
   .sheet-head { @apply mb-3 flex items-center justify-between; }
   .sheet-head h2 { @apply m-0 text-lg font-bold; }
   details.more { @apply rounded-xl border border-line px-3 py-2; }

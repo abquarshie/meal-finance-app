@@ -41,8 +41,8 @@ function Add({ names }: { names: string[] }) {
       </div>
       <Msg tone="hint">What the account held before your first entry here.</Msg>
       {clash ? <Msg>&apos;{name.trim()}&apos; already exists.</Msg> : null}
-      <label className="check"><input type="checkbox" checked={spendable} onChange={(e) => setSpendable(e.target.checked)} /> Everyday money</label>
-      <Msg tone="hint">Untick for savings like Susu or an emergency fund.</Msg>
+      <label className="check switch"><input type="checkbox" checked={spendable} onChange={(e) => setSpendable(e.target.checked)} /> Everyday money</label>
+      <Msg tone="hint">Turn off for savings like Susu or an emergency fund.</Msg>
       <div><button className="btn primary" disabled={!name.trim() || clash || busy}>Add account</button></div>
     </form>
   );
@@ -78,7 +78,7 @@ function EditOne({ a, others, onRenamed }: { a: A; others: string[]; onRenamed: 
       </div>
       {!n ? <Msg>The name can&apos;t be empty.</Msg> : clash ? <Msg>&apos;{n}&apos; already exists.</Msg> : null}
       {open !== a.opening ? <Msg tone="hint">Balance now becomes {money(a.balance + open - a.opening)}.</Msg> : null}
-      <label className="check"><input type="checkbox" checked={spendable} onChange={(e) => setSpendable(e.target.checked)} /> Everyday money</label>
+      <label className="check switch"><input type="checkbox" checked={spendable} onChange={(e) => setSpendable(e.target.checked)} /> Everyday money</label>
       <div><button className="btn primary" disabled={!changed || !n || clash || busy}>Save changes</button></div>
     </form>
   );

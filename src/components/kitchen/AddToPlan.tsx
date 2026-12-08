@@ -171,7 +171,7 @@ export function AddToPlan({ today, nextSlot, usual, mealPeople, options }: {
             </div>
           );
         })}
-        <label className="check"><input type="checkbox" checked={once} onChange={(e) => setOnce(e.target.checked)} />
+        <label className="check switch"><input type="checkbox" checked={once} onChange={(e) => setOnce(e.target.checked)} />
           Add something bought outside, just this once</label>
         {once ? (
           <>

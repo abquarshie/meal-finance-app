@@ -3,6 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { APPS, spaceOf, type Space } from "@/lib/apps";
+import type { Theme } from "@/lib/theme";
+import { ThemeToggle } from "./ThemeSwitch";
 import { Icon, type IconName } from "./icons";
 
 type NavItem = { href: string; label: string; icon: IconName; match: string[] };
@@ -81,10 +83,10 @@ export function TabBar({ initial }: { initial: Space }) {
   const items = ITEMS[useSpace(initial)];
   return (
     <nav aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface/95 px-1 pt-1.5 pb-[calc(.375rem+env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+      className="fixed inset-x-0 bottom-0 z-30 flex border-t-[0.5px] border-line bg-surface/80 px-1 pt-1.5 pb-[calc(.25rem+env(safe-area-inset-bottom))] backdrop-blur-xl backdrop-saturate-150 md:hidden">
       {items.map((i) => (
         <Link key={i.href} href={i.href} aria-current={active(path, i, items) ? "page" : undefined}
-          className="flex flex-1 flex-col items-center gap-0.5 rounded-lg py-1 text-[11px] font-semibold text-muted no-underline aria-[current=page]:text-brand-ink [&_svg]:size-6">
+          className="flex flex-1 flex-col items-center gap-0.5 rounded-lg py-0.5 text-[10px] font-medium text-muted no-underline active:opacity-60 aria-[current=page]:text-brand [&_svg]:size-[26px]">
           <Icon name={i.icon} />{i.label}
         </Link>
       ))}
@@ -92,20 +94,26 @@ export function TabBar({ initial }: { initial: Space }) {
   );
 }
 
-/** Phones only (no sidebar there): the app you're in on the left and a one-tap switch to the other on the right. */
-export function MobileBar({ initial }: { initial: Space }) {
+/** Phones only (no sidebar there): the app you're in on the left; light/dark and a one-tap switch to the other app
+ * on the right. */
+export function MobileBar({ initial, theme, both }: { initial: Space; theme: Theme; both: boolean }) {
   const space = useSpace(initial);
   const app = APPS[space];
   const other = APPS[space === "money" ? "meals" : "money"];
   return (
-    <div className="mb-4 flex items-center justify-between gap-3 md:hidden">
-      <Link href={app.home} className="flex items-center gap-2 text-base font-bold tracking-tight text-ink no-underline">
-        <img src={app.icon} alt="" className="size-7" />{app.name}
+    <div className="mb-3 flex items-center justify-between gap-3 md:hidden">
+      <Link href={app.home} className="flex items-center gap-2 text-[17px] font-semibold tracking-tight text-ink no-underline">
+        <img src={app.icon} alt="" className="size-7 rounded-[7px]" />{app.name}
       </Link>
-      <Link href={other.home} aria-label={`Switch to ${other.name}`}
-        className="flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pr-3 pl-1 text-[13px] font-semibold text-ink no-underline shadow-soft">
-        <img src={other.icon} alt="" className="size-6" />{other.name}
-      </Link>
+      <div className="flex items-center gap-2">
+        <ThemeToggle initial={theme} />
+        {both ? (
+          <Link href={other.home} aria-label={`Switch to ${other.name}`}
+            className="flex items-center gap-1.5 rounded-full bg-subtle py-1 pr-3 pl-1 text-[13px] font-semibold text-ink no-underline active:opacity-60">
+            <img src={other.icon} alt="" className="size-7 rounded-full" />{other.name}
+          </Link>
+        ) : null}
+      </div>
     </div>
   );
 }

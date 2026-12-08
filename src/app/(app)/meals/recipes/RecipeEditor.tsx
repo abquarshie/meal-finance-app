@@ -89,7 +89,7 @@ function Editor({ r, recipes, ingredients, household, categories, onSaved }: {
 
   return (
     <>
-      <label className="check"><input type="checkbox" checked={bought} onChange={(e) => setBought(e.target.checked)} /> Bought outside, ready-made</label>
+      <label className="check switch"><input type="checkbox" checked={bought} onChange={(e) => setBought(e.target.checked)} /> Bought outside, ready-made</label>
       <label className="field"><span>Name</span>
         <input className="input" maxLength={80} placeholder={bought ? "e.g. Kenkey" : "e.g. Groundnut soup"} value={name} onChange={(e) => setName(e.target.value)} /></label>
       {clash ? <Msg>You already have a {bought ? "dish" : "recipe"} with this name.</Msg> : null}

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "@/components/Toaster";
 import { APPS } from "@/lib/apps";
-import { currentSpace } from "@/lib/space";
+import { currentSpace, currentTheme } from "@/lib/space";
+import { BAR } from "@/lib/theme";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,15 +17,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = {
-  width: "device-width", initialScale: 1, viewportFit: "cover",
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F5F7F8" },
-    { media: "(prefers-color-scheme: dark)", color: "#0E1417" }],
-};
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await currentTheme();
+  return {
+    width: "device-width", initialScale: 1, viewportFit: "cover",
+    themeColor: theme === "system"
+      ? [{ media: "(prefers-color-scheme: light)", color: BAR.light }, { media: "(prefers-color-scheme: dark)", color: BAR.dark }]
+      : BAR[theme],
+  };
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const theme = await currentTheme();
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" data-theme={theme === "system" ? undefined : theme} suppressHydrationWarning>
       <body><Toaster>{children}</Toaster></body>
     </html>
   );
