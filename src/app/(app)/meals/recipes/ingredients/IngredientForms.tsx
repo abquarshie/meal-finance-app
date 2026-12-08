@@ -52,7 +52,7 @@ function Add({ categories, taken }: { categories: string[]; taken: string[] }) {
             <label className="field"><span>1 {v.pack || "purchase unit"} = how many {plural(v.unit)}</span>
               <input className="input" type="number" min="0" step="any" disabled={!v.pack} value={v.size} onChange={(e) => setV({ ...v, size: e.target.value })} /></label>
           </div>
-          <label className="check"><input type="checkbox" disabled={!v.pack} checked={v.loose} onChange={(e) => setV({ ...v, loose: e.target.checked })} /> Also sold loose</label>
+          <label className="check switch"><input type="checkbox" disabled={!v.pack} checked={v.loose} onChange={(e) => setV({ ...v, loose: e.target.checked })} /> Also sold loose</label>
           <label className="field"><span>Warn me when stock is down to ({v.unit})</span>
             <input className="input" type="number" min="0" step="any" value={v.low} onChange={(e) => setV({ ...v, low: e.target.value })} /></label>
         </div>

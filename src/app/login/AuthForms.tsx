@@ -40,7 +40,7 @@ function SignIn({ next }: { next: string }) {
       <label className="field"><span>Password</span>
         <input className="input" name="password" type="password" autoComplete="current-password" required />
       </label>
-      <label className="check"><input type="checkbox" name="remember" defaultChecked /> Keep me signed in on this device</label>
+      <label className="check switch"><input type="checkbox" name="remember" defaultChecked /> Keep me signed in on this device</label>
       {state?.error ? <div className="note error" role="alert">{state.error}</div> : null}
       <button className="btn primary wide big" disabled={pending}>{pending ? "Signing in…" : "Sign in"}</button>
     </form>
@@ -90,7 +90,7 @@ function Register({ first }: { first: boolean }) {
           <Msg tone="hint">The account owner can find this in Settings, under People.</Msg>
         </label>
       ) : null}
-      <label className="check"><input type="checkbox" name="remember" defaultChecked /> Keep me signed in on this device</label>
+      <label className="check switch"><input type="checkbox" name="remember" defaultChecked /> Keep me signed in on this device</label>
       {state?.error ? <div className="note error" role="alert">{state.error}</div> : null}
       <button className="btn primary wide big" disabled={!ready || pending}>
         {pending ? "Creating your account…" : first ? "Create owner account" : "Create account"}
