@@ -126,7 +126,6 @@ function List({ rows, categories, sections }: { rows: IngRow[]; categories: stri
           <button type="button" className="btn ghost" onClick={() => setEdits({})}>Discard</button>
         </div>
       ) : null}
-      <p className="caption">Base unit is what recipes and the pantry count in; the purchase unit is what you bring home. A tin of Lele Gold milk is 16 tbsp, a bag of A55 rice is 25 cups. Only items not used in any recipe or plan can be removed.</p>
       <Confirm open={drop !== null} busy={busy} button="Remove" onCancel={() => setDrop(null)}
         message={`Remove ${drop?.name}? Its pantry stock and prices go too. Meals it was part of stay in the history.`}
         onConfirm={() => drop && act(() => deleteIngredient(drop.id), () => setDrop(null))} />

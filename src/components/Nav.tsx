@@ -20,9 +20,7 @@ const ITEMS: Record<Space, NavItem[]> = {
     { href: "/meals", label: "Home", icon: "home", match: ["/meals$"] },
     { href: "/meals/plan", label: "Plan", icon: "restaurant", match: ["/meals/plan", "/meals/recipes"] },
     { href: "/shopping", label: "Shopping", icon: "cart", match: ["/shopping"] },
-    { href: "/pantry", label: "Pantry", icon: "pantry", match: ["/pantry", "/meals/fridge"] },
-    { href: "/meals/household", label: "Household", icon: "clean", match: ["/meals/household"] },
-    { href: "/meals/settings", label: "Settings", icon: "settings", match: ["/meals/settings"] },
+    { href: "/pantry", label: "Pantry", icon: "pantry", match: ["/pantry", "/meals/fridge", "/meals/household"] },
   ],
 };
 

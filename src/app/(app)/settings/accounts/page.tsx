@@ -24,7 +24,7 @@ export default async function Accounts() {
   const used = (n: string) => counts.get(n) ?? 0;
   return (
     <>
-      <SettingsHead current="/settings/accounts" sub="Shape the app around how your family handles money" />
+      <SettingsHead current="/settings/accounts" />
       <div className="grid32">
         <div className="card">
           <Section title="Your accounts" />
@@ -37,8 +37,6 @@ export default async function Accounts() {
               ))}</tbody>
             </table></div>
           ) : <Empty>No accounts yet. Add your first one on this page.</Empty>}
-          <p className="caption">Everyday money counts towards what&apos;s left to spend. Savings like Susu or an emergency
-            fund never do.</p>
         </div>
         <AccountForms unassigned={b.unassigned}
           accounts={b.accounts.map((a) => ({ name: a.name, opening: a.openingBalance, spendable: a.spendable,

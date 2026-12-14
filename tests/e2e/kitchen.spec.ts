@@ -121,10 +121,10 @@ test("a new recipe goes into the book", async ({ page }) => {
 
 test("the usual number at lunch", async ({ page }) => {
   await signIn(page);
-  await page.goto("/meals/settings");
+  await page.goto("/settings/kitchen");
   await page.getByLabel("Lunch").fill("2");
   await page.getByRole("button", { name: "Save" }).click();
   await toast(page, "Saved: 3 at breakfast, 2 at lunch, 2 at supper");
-  await page.goto("/meals");
-  await expect(page.getByText(/usually 3 at breakfast, 2 at lunch, 2 at supper/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Lunch")).toHaveValue("2");
 });

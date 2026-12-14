@@ -1,17 +1,17 @@
 import { PageHead, Tabs } from "@/components/ui";
 
-const TABS = [
-  { href: "/meals/plan", label: "Plan" }, { href: "/shopping", label: "Shopping" }, { href: "/pantry", label: "Pantry" },
-  { href: "/meals/fridge", label: "Fridge" }, { href: "/meals/household", label: "Household" }, { href: "/meals/recipes", label: "Recipes" },
-  { href: "/meals/settings", label: "Settings" },
+// Only the pages that belong together get tabs; the bottom bar takes you between the groups.
+const GROUPS = [
+  [{ href: "/meals/plan", label: "Plan" }, { href: "/meals/recipes", label: "Recipes" }],
+  [{ href: "/pantry", label: "Pantry" }, { href: "/meals/fridge", label: "Fridge" }, { href: "/meals/household", label: "Household" }],
 ];
 
-export function KitchenHead({ current, title, sub }: { current: string; title: string; sub?: string }) {
+export function KitchenHead({ current, title }: { current: string; title: string }) {
+  const tabs = GROUPS.find((g) => g.some((t) => current === t.href || current.startsWith(`${t.href}/`)));
   return (
     <>
       <PageHead title={title} />
-      <Tabs current={current} tabs={TABS} />
-      {sub ? <p className="page-sub -mt-2 mb-4">{sub}</p> : null}
+      {tabs ? <Tabs current={current} tabs={tabs} /> : null}
     </>
   );
 }

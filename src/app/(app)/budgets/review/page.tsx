@@ -29,7 +29,7 @@ export default async function Review({ searchParams }: { searchParams: Promise<{
 
   return (
     <>
-      <PageHead title="Month in review" sub="Where the money went, next to the months before" />
+      <PageHead title="Month in review" />
       <Tabs current="/budgets/review" tabs={REVIEW_TABS} />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="text-sm text-muted">{monthName(period)}{partial ? " so far" : ""}</div>

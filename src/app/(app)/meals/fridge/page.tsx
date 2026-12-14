@@ -16,7 +16,7 @@ export default async function Fridge() {
   const [amount, value, n] = k.wasteThisMonth(today);
   return (
     <>
-      <KitchenHead current="/meals/fridge" title="Fridge" sub="Cooked food waiting to be eaten" />
+      <KitchenHead current="/meals/fridge" title="Fridge" />
       {n ? <p className="caption" style={{ marginTop: 0 }}>This month: {n} lot{n === 1 ? "" : "s"} of food thrown away ({frac(amount)} portions{value ? `, about ${money(value)}` : ""}).</p> : null}
       <div className="grid32">
         <div className="card">

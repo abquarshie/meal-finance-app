@@ -7,7 +7,6 @@ import { entryContext } from "@/lib/entry";
 import { loadBook } from "@/lib/load";
 import { currentSpace, currentTheme } from "@/lib/space";
 import { ThemeToggle } from "@/components/ThemeSwitch";
-import { WhatsNew } from "@/components/WhatsNew";
 
 export const dynamic = "force-dynamic"; // always the family's latest figures
 
@@ -42,7 +41,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {children}
       </main>
       <TabBar initial={space} />
-      <WhatsNew />
       <AddEntry ctx={entryContext(book)} />
     </div>
   );

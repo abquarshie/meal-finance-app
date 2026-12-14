@@ -41,7 +41,6 @@ export function ShoppingList({ rows: planned, categories, accounts, account: fir
   const total = Math.round(lines.reduce((a, l) => a + l.price, 0) * 100) / 100;
   const byCat = new Map<string, number>();
   for (const l of lines) byCat.set(l.category, (byCat.get(l.category) ?? 0) + l.price);
-  const known = rows.filter((r) => r.est !== null);
   const text = "🛒 Shopping list\n" + rows.map((r) => `- ${r.name}: ${r.label}`).join("\n");
   const item = items.find((x) => String(x.id) === extra.ing);
 
@@ -89,8 +88,6 @@ export function ShoppingList({ rows: planned, categories, accounts, account: fir
             </div>
           );
         })}
-        {known.length ? <p className="caption">Estimated cost of the whole list from past prices: about {money(known.reduce((a, r) => a + r.est!, 0))}
-          {known.length < rows.length ? ` (no price yet for ${rows.length - known.length})` : ""}</p> : null}
         {rows.length ? (
           <div className="btns" style={{ marginTop: ".6rem" }}>
             <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">Send the list on WhatsApp</a>
@@ -119,7 +116,6 @@ export function ShoppingList({ rows: planned, categories, accounts, account: fir
                 onClick={save}>Save trip · {money(total)}</button>
             </>
           )}
-          <p className="caption">Saving puts what you bought into the pantry, remembers the prices, and logs the cost as expenses, one per category.</p>
         </div>
         <div className="card form">
           <Section title="Add something not on the list" />
