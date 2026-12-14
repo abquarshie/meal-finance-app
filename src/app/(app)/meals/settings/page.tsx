@@ -1,17 +1,6 @@
-import { OtherApp } from "@/components/OtherApp";
-import { KitchenHead } from "@/components/kitchen/KitchenTabs";
-import { loadKitchen } from "@/lib/kitchen/load";
-import { PeopleSettings } from "./PeopleSettings";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "Kitchen settings" };
-
-export default async function KitchenSettings() {
-  const k = await loadKitchen();
-  return (
-    <>
-      <KitchenHead current="/meals/settings" title="Kitchen settings" />
-      <div style={{ maxWidth: 560 }}><PeopleSettings slots={k.slotPeople} household={k.household} /></div>
-      <OtherApp from="meals" />
-    </>
-  );
+// Meal settings now live with the rest of the settings.
+export default function KitchenSettings() {
+  redirect("/settings/kitchen");
 }

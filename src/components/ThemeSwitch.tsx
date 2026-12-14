@@ -60,7 +60,6 @@ export function ThemePicker({ initial }: { initial: Theme }) {
           <button key={v} type="button" aria-pressed={theme === v} onClick={() => set(v)}>{label}</button>
         ))}
       </div>
-      <p className="caption m-0">Automatic follows your phone&apos;s setting.</p>
     </div>
   );
 }

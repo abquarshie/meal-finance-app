@@ -27,7 +27,7 @@ export default async function Budgets() {
   }
   return (
     <>
-      <PageHead title="Budgets" sub="A monthly limit for a whole group, like Food, or for one category" />
+      <PageHead title="Budgets" />
       <Tabs current="/budgets" tabs={REVIEW_TABS} />
       {total ? (
         <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">

@@ -23,7 +23,7 @@ export default async function Household() {
   const expense = b.categoryNames("Expense");
   return (
     <>
-      <KitchenHead current="/meals/household" title="Household supplies" sub="Washing powder, bleach, toilet roll… with their own budget, kept apart from food" />
+      <KitchenHead current="/meals/household" title="Household supplies" />
       {!items.length ? <StarterSupplies /> : null}
       <div className="grid32">
         <div className="card">
@@ -45,7 +45,6 @@ export default async function Household() {
               </div>
             );
           })}
-          <p className="caption">Tap − when one runs out and + when you bring one home. Shopping trips add to these by themselves; anything low goes on the shopping list.</p>
         </div>
         <div className="stack">
           <div className="card form">
@@ -56,7 +55,6 @@ export default async function Household() {
                 <div className="bar"><div className={`fill ${fb.spent / fb.limit > 1 ? "over" : fb.spent / fb.limit >= 0.75 ? "warn" : "ok"}`}
                   style={{ width: `${Math.min((fb.spent / fb.limit) * 100, 100)}%` }} /></div>
                 {g ? <Msg tone={g[0] as "warn"}>{g[1]}</Msg> : null}
-                <p className="caption">Change it under Plan → Budgets.</p>
               </>
             ) : <BudgetSetter target={target} />}
           </div>

@@ -19,7 +19,7 @@ export default async function Shopping({ searchParams }: { searchParams: Promise
   const today = todayISO();
   const cats = b.categoryNames("Expense");
   const fallback = cats.includes("Staples") ? "Staples" : cats[0] ?? "";
-  const head = <KitchenHead current="/shopping" title="Shopping list" sub="What the planned meals need, minus what's already in the pantry and fridge" />;
+  const head = <KitchenHead current="/shopping" title="Shopping list" />;
 
   const days = ["2", "7", "14"].includes(sp.days ?? "") ? Number(sp.days) : 7;
   const end = addDays(today, days - 1);
@@ -104,16 +104,6 @@ export default async function Shopping({ searchParams }: { searchParams: Promise
         <div className="card" style={{ marginTop: "1rem" }}>
           <Section title="Pick up on the day" aside={`about ${money(pickTotal)}${pickUnknown ? ` + ${pickUnknown} unpriced` : ""}`} />
           {pickLines.map((l) => <div key={l.key} className="prog-head"><span>{l.text}</span><b className="num">{l.cost === null ? "?" : money(l.cost)}</b></div>)}
-          <p className="caption">Bought ready-made, so not on the market list. Tap Bought on the meal plan when you pay; it&apos;s saved as an expense.</p>
-        </div>
-      ) : null}
-      {k.trips.length ? (
-        <div className="card" style={{ marginTop: "1rem" }}>
-          <Section title="Recent trips" />
-          {k.trips.map((t) => (
-            <div key={t.id} className="prog-head"><span>{aD(t.date)}{t.shop ? `, ${t.shop}` : ""}, {t.items} item{t.items === 1 ? "" : "s"}</span>
-              <b className="num">{money(t.total)}</b></div>
-          ))}
         </div>
       ) : null}
     </>

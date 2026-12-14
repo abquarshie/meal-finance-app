@@ -50,7 +50,6 @@ export function PantryTable({ rows }: { rows: StockRow[] }) {
           <button type="button" className="btn ghost" onClick={() => setEdits({})}>Discard</button>
         </div>
       ) : null}
-      <p className="caption">Shopping adds to these amounts and cooking takes from them. Correct a number any time; set warning levels under Recipes → Ingredients.</p>
     </div>
   );
 }

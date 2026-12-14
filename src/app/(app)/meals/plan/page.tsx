@@ -1,18 +1,17 @@
-import Link from "next/link";
 import { KitchenHead } from "@/components/kitchen/KitchenTabs";
 import { AddToPlan, type Option } from "@/components/kitchen/AddToPlan";
 import { CalendarLink } from "@/components/kitchen/CalendarLink";
 import { CopyWeek } from "@/components/kitchen/CopyWeek";
 import { MealCard, type PayInfo } from "@/components/kitchen/MealCard";
 import { TodayCard } from "@/components/kitchen/TodayCard";
-import { Empty, Msg, Pill, Section } from "@/components/ui";
+import { Empty, Pill } from "@/components/ui";
 import type { Book } from "@/lib/book";
-import { addDays, monthName, monthOf, today as todayISO } from "@/lib/dates";
+import { addDays, today as todayISO } from "@/lib/dates";
 import { calendarToken } from "@/lib/kitchen/calendar";
-import { costBetween, foodBudget, gh, guard, plannedCost, plannedEnd, type Kitchen } from "@/lib/kitchen/kitchen";
+import type { Kitchen } from "@/lib/kitchen/kitchen";
 import { loadKitchen } from "@/lib/kitchen/load";
 import { aD, repeatPlan, SLOTS, type Entry } from "@/lib/kitchen/logic";
-import { frac, unitsFor } from "@/lib/kitchen/units";
+import { unitsFor } from "@/lib/kitchen/units";
 import { dayView, type DayView } from "@/lib/kitchen/views";
 import { loadBook } from "@/lib/load";
 
@@ -39,63 +38,6 @@ function DayCard({ d, k, b, pay }: { d: DayView; k: Kitchen; b: Book; pay: Omit<
   );
 }
 
-/** "about GH₵240 to buy" for a stretch of the plan, with the items that have no price yet. */
-function toBuy([cost, unpriced]: [number, number]): string {
-  const more = unpriced ? ` + ${unpriced} unpriced` : "";
-  return cost > 0 ? `about ${gh(cost)} to buy${more}` : unpriced ? `${unpriced} item${unpriced === 1 ? "" : "s"} to buy, unpriced` : "nothing to buy";
-}
-
-/**
- * What the plan will cost: the shopping it still needs this month from the last prices paid, next to what's been
- * spent on food and the food budget.
- */
-function PlanMoney({ k, b, today, g }: { k: Kitchen; b: Book; today: string; g: [string, string] | null }) {
-  const [planned, unpriced] = plannedCost(k, today);
-  const fb = k.foodCategories.size ? foodBudget(b, new Set([...k.foodCategories].filter(Boolean)), today) : null;
-  const until = aD(plannedEnd(k, today));
-  const left = fb ? fb.limit - fb.spent - planned : 0;
-  const pct = (x: number) => `${Math.max(Math.min((x / (fb?.limit || 1)) * 100, 100), 0).toFixed(1)}%`;
-  return (
-    <div className="card">
-      <Section title="What the plan costs" aside={monthName(monthOf(today), false)} />
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <div className="text-xs text-muted">Still to buy, to {until} (about)</div>
-          <div className="num text-xl font-bold">{gh(planned)}</div>
-          {unpriced ? <div className="text-xs text-muted">+ {unpriced} item{unpriced === 1 ? "" : "s"} with no price yet</div> : null}
-        </div>
-        <div className="text-right">
-          <div className="text-xs text-muted">Food budget left</div>
-          {fb ? (
-            <div className={`num text-xl font-bold ${left < 0 ? "text-out" : "text-in"}`}>{gh(fb.limit - fb.spent)}</div>
-          ) : <Link className="text-sm font-semibold" href="/budgets">Set a food budget</Link>}
-        </div>
-      </div>
-      {fb ? (
-        <>
-          <div className="bar mt-3" role="progressbar" aria-label="Food budget with the planned shopping" aria-valuemin={0} aria-valuemax={100}
-            aria-valuenow={Math.round(((fb.spent + planned) / fb.limit) * 100)}>
-            {/* spent so far, then the planned shopping on top of it */}
-            <div className="flex h-full">
-              <div className="fill" style={{ width: pct(fb.spent), borderRadius: 0 }} />
-              <div className={`fill ${left < 0 ? "over" : "warn"}`}
-                style={{ width: pct(Math.min(planned, Math.max(fb.limit - fb.spent, 0))), borderRadius: 0 }} />
-            </div>
-          </div>
-          <p className="caption mb-0 mt-1.5">
-            {gh(fb.spent)} spent of the {gh(fb.limit)} food budget so far.{" "}
-            {left >= 0 ? `After the planned shopping, about ${gh(left)} would be left.`
-              : `The planned shopping would go about ${gh(-left)} over. Consider swapping a dish.`}
-          </p>
-        </>
-      ) : null}
-      {g && g[0] === "warn" && fb && fb.spent > fb.limit ? <Msg tone="warn">{g[1]}</Msg> : null}
-      <p className="caption mb-0 mt-1.5">From the last price paid for each item, after what&apos;s in the pantry.{" "}
-        <Link href="/shopping">Open the shopping list</Link></p>
-    </div>
-  );
-}
-
 function nextSlot(now = new Date()) {
   const h = now.getUTCHours(); // Accra time is UTC
   return h < 10 ? "Breakfast" : h < 15 ? "Lunch" : "Supper";
@@ -106,9 +48,7 @@ export default async function MealPlan() {
   const today = todayISO();
   const [start, end] = k.window(today);
   const pay = { accounts: b.accountNames, account: b.defaultAccount("Expense"), categories: b.categoryNames("Expense") };
-  const usual = SLOTS.map((s) => `${frac(k.slotPeople[s])} at ${s.toLowerCase()}`).join(", ");
-  const head = <KitchenHead current="/meals/plan" title="Meal plan" sub={`Today to ${aD(end)} · usually ${usual}`} />;
-  const g = guard(k, b, today);
+  const head = <KitchenHead current="/meals/plan" title="Meal plan" />;
   const copy = repeatPlan(k.plan, today, 14);
 
   // the weeks: this week shown, the next folded away; earlier this week folded away at the top
@@ -153,8 +93,7 @@ export default async function MealPlan() {
           {[...weeks].map(([wk, wdays], i) => {
             const name = wk === monday ? "This week" : wk === addDays(monday, 7) ? "Next week" : "Week after";
             const n = k.mealCount(k.entries(wdays[0], wdays[wdays.length - 1]));
-            const cost = n ? ` · ${toBuy(costBetween(k, today, wdays[0], wdays[wdays.length - 1]))}` : "";
-            const label = `${name} · ${aD(wdays[0])} to ${aD(wdays[wdays.length - 1])} · ${n} meal${n === 1 ? "" : "s"}${cost}`;
+            const label = `${name} · ${aD(wdays[0])} to ${aD(wdays[wdays.length - 1])} · ${n} meal${n === 1 ? "" : "s"}`;
             const cards = wdays.map((d) => <DayCard key={d} d={dayView(k, d, today)} k={k} b={b} pay={pay} />);
             return i === 0 ? (
               <div key={wk} className="stack"><div className="week-head">{label}</div>{cards}</div>
@@ -164,7 +103,6 @@ export default async function MealPlan() {
           })}
         </div>
         <div className="stack">
-          <PlanMoney k={k} b={b} today={today} g={g} />
           <AddToPlan today={today} nextSlot={nextSlot()} usual={k.slotPeople} mealPeople={mealPeople} options={options} />
           <CalendarLink path={`/cal/${cal}.ics`} />
         </div>

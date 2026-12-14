@@ -31,7 +31,7 @@ export default async function Goals() {
   const balances = Object.fromEntries(book.balances());
   return (
     <>
-      <PageHead title="Goals" sub="Each goal is its own savings pot. Move money in from any account, or back out." />
+      <PageHead title="Goals" />
       <Tabs current="/goals" tabs={REVIEW_TABS} />
       <div className="grid32">
         <div className="stack">

@@ -11,7 +11,7 @@ export default async function Categories() {
   const used: Record<string, number> = Object.fromEntries(counts.map((c) => [c.category, c._count]));
   return (
     <>
-      <SettingsHead current="/settings/categories" sub="Shape the app around how your family handles money" />
+      <SettingsHead current="/settings/categories" />
       <div className="grid32">
         <div className="card">
           <Section title="Your categories" aside={`${b.categories.length} in ${b.groups.length} groups`} />

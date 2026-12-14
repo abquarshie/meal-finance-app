@@ -31,7 +31,7 @@ export default async function Pantry() {
     });
   return (
     <>
-      <KitchenHead current="/pantry" title="Pantry / Inventory" sub="What's in stock. Type a new number to correct it." />
+      <KitchenHead current="/pantry" title="Pantry / Inventory" />
       {rows.length ? <PantryTable rows={rows} /> : <div className="card"><Empty>No ingredients yet. Add them under Recipes.</Empty></div>}
     </>
   );

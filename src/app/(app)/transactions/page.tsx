@@ -1,7 +1,7 @@
 import { AddEntryButton } from "@/components/AddEntry";
 import { Icon } from "@/components/icons";
-import { Empty, Kpi, PageHead } from "@/components/ui";
-import { cleanNote, money } from "@/lib/money";
+import { Empty, PageHead } from "@/components/ui";
+import { cleanNote } from "@/lib/money";
 import { findTransactions, readFilter } from "@/lib/filters";
 import { loadBook } from "@/lib/load";
 import { entries } from "@/lib/words";
@@ -9,7 +9,7 @@ import { TxFilters } from "./TxFilters";
 import { TxList, type Row } from "./TxList";
 
 export const metadata = { title: "Transactions" };
-const SHOWN = 400; // newest first; the totals above the list always count every match
+const SHOWN = 400; // newest first
 
 export default async function Transactions({ searchParams }: {
   searchParams: Promise<{ month?: string; type?: string; q?: string }>;
@@ -24,13 +24,8 @@ export default async function Transactions({ searchParams }: {
   const hasAny = b.months().length > 1 || b.tx.length > 0;
   return (
     <>
-      <PageHead title="Transactions" sub="Everything that came in, went out or moved between accounts" />
+      <PageHead title="Transactions" />
       <div className="stack">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <Kpi label="Entries" value={String(view.count)} className="col-span-2 sm:col-span-1" />
-          <Kpi label="In" value={money(view.income)} tone="in" />
-          <Kpi label="Out" value={money(view.expenses)} tone="out" />
-        </div>
         <div className="md:max-w-sm"><AddEntryButton /></div>
         {!hasAny ? <div className="card"><Empty>No transactions yet. Tap Add an entry to record your first one.</Empty></div> : (
           <div className="card">

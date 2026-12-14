@@ -12,8 +12,6 @@ export function PeopleSettings({ slots, household }: { slots: Record<string, num
   return (
     <form className="card form" onSubmit={(e) => { e.preventDefault(); act(() => setPeopleSettings(Object.fromEntries(Object.entries(v).map(([s, n]) => [s, Number(n)])), Number(hh))); }}>
       <Section title="People eating at each meal" />
-      <p className="caption" style={{ marginTop: 0 }}>When a dish is cooked, this many portions are eaten at that meal and the rest go into the fridge.
-        If lunch is usually eaten at work or school, set it lower. A single day can be different: change it on the meal plan.</p>
       <div className="row2" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
         {Object.keys(slots).map((s) => (
           <label key={s} className="field"><span>{s}</span>
